@@ -1,56 +1,160 @@
 # Get Started with the MongoDB Kotlin Coroutine Driver
 
-This sample application connects to a MongoDB deployment, seeds a small
-set of sample product documents, and retrieves one of them. Because the
-app inserts its own data, you don't need to load an external dataset.
+This guide shows you how to create an application that uses the
+Kotlin driver to connect to a MongoDB cluster hosted on MongoDB
+Atlas. The Kotlin driver is an asynchronous API that you can use to
+connect to and communicate with MongoDB from your Kotlin
+application.
 
-## Prerequisites
+Follow the steps in this guide to connect a sample Kotlin
+application to a MongoDB Atlas cluster or local MongoDB server
+deployment.
 
-Before you begin, complete the [Atlas Get Started guide](https://www.mongodb.com/docs/get-started/)
-to create a free Atlas deployment and save your database user
-credentials.
+If you don't already have a running deployment, follow the
+[Atlas Get Started](https://www.mongodb.com/docs/get-started/)
+guide to create a free deployment.
 
-You also need the following components installed in your development environment:
+## Download and Install
 
-- JDK version 21 or later
-- Maven
+### macOS and Linux
 
-The commands in this guide assume a Bash compatible shell.
+1. **Set your connection string.**
 
-## Installation
+   This application connects to the MongoDB deployment specified in the
+   `MONGODB_URI` environment variable.
 
-Clone this repository:
+   Choose your deployment type, then run the commands to retrieve your
+   connection string, set it as an environment variable, and verify it.
 
-```bash
-git clone https://github.com/mongodb/docs-get-started
-```
+   For a local deployment:
 
-Navigate into the `kotlin-coroutine/hello-world` project directory and
-compile the application. Maven downloads the MongoDB driver and Kotlin
-dependencies declared in `pom.xml`:
+   ```bash
+   export MONGODB_URI=$(atlas local connect \
+     <deploymentName> --connectWith connectionString)
+   echo $MONGODB_URI
+   ```
 
-```bash
-cd docs-get-started/kotlin-coroutine/hello-world
-mvn compile
-```
+   For a cloud deployment:
+
+   ```bash
+   export MONGODB_URI=$(atlas clusters connect \
+     <deploymentName> --connectWith connectionString)
+   echo $MONGODB_URI
+   ```
+
+   If you completed the
+   [Atlas Get Started](https://www.mongodb.com/docs/get-started/) guide,
+   your deployment is named `myDeployment`. Replace `<deploymentName>`
+   with `myDeployment`.
+
+2. **Install prerequisites.**
+
+   Ensure that you have the following components installed in your
+   development environment:
+
+   - [JDK version 17 or later](https://www.oracle.com/java/technologies/downloads/)
+   - [Apache Maven](https://maven.apache.org/download.cgi)
+
+   This app was compiled using JDK 17 and Kotlin 2.1.0. To build this app, you
+   need JDK 17 or later.
+
+3. **Clone the sample application.**
+
+   You can download the sample application from the
+   [docs-get-started](https://github.com/mongodb/docs-get-started)
+   repository. Run the following command to clone this repo:
+
+   ```bash
+   git clone https://github.com/mongodb/docs-get-started
+   ```
+
+4. **Install dependencies.**
+
+   Navigate into the project directory and compile the application to
+   download its dependencies:
+
+   ```bash
+   cd docs-get-started/kotlin-coroutine/hello-world && mvn compile
+   ```
+
+### Windows
+
+1. **Set your connection string.**
+
+   This application connects to the MongoDB deployment specified in the
+   `MONGODB_URI` environment variable.
+
+   Choose your deployment type, then run the commands to retrieve your
+   connection string, set it as an environment variable, and verify it.
+
+   For a local deployment:
+
+   ```powershell
+   $env:MONGODB_URI = atlas local connect `
+     <deploymentName> --connectWith connectionString
+   echo $env:MONGODB_URI
+   ```
+
+   For a cloud deployment:
+
+   ```powershell
+   $env:MONGODB_URI = atlas clusters connect `
+     <deploymentName> --connectWith connectionString
+   echo $env:MONGODB_URI
+   ```
+
+   If you completed the
+   [Atlas Get Started](https://www.mongodb.com/docs/get-started/) guide,
+   your deployment is named `myDeployment`. Replace `<deploymentName>`
+   with `myDeployment`.
+
+2. **Install prerequisites.**
+
+   Ensure that you have the following components installed in your
+   development environment:
+
+   - [JDK version 17 or later](https://www.oracle.com/java/technologies/downloads/)
+   - [Apache Maven](https://maven.apache.org/download.cgi)
+
+   This app was compiled using JDK 17 and Kotlin 2.1.0. To build this app, you
+   need JDK 17 or later.
+
+3. **Clone the sample application.**
+
+   You can download the sample application from the
+   [docs-get-started](https://github.com/mongodb/docs-get-started)
+   repository. Run the following command to clone this repo:
+
+   ```powershell
+   git clone https://github.com/mongodb/docs-get-started
+   ```
+
+4. **Install dependencies.**
+
+   Navigate into the project directory and compile the application to
+   download its dependencies:
+
+   ```powershell
+   cd docs-get-started/kotlin-coroutine/hello-world
+   mvn compile
+   ```
+
+After you complete these steps, you have your connection string set in
+the `MONGODB_URI` environment variable and a cloned project directory
+with the driver dependencies installed.
 
 ## Connect to MongoDB
 
-Set your connection string as an environment variable, replacing
-`<connection string uri>` with your connection string:
+From the `hello-world` directory, run the following command to start
+the application:
 
-```bash
-export MONGODB_URI="<connection string uri>"
 ```
-
-## Run the Application
-
-```bash
 mvn compile exec:java
 ```
 
-When you run the app, it inserts a few product documents into the
-`get_started.products` collection, then queries and prints one of them:
+When you run the application, it inserts a few sample product documents
+into the `get_started.products` collection, and then queries the
+collection and prints one matching document:
 
 ```
 {"_id": {"$oid": "..."}, "name": "Wireless Mouse", "category": "Electronics", "price": {"$numberDecimal": "24.99"}, "tags": ["wireless", "usb", "ergonomic"]}
@@ -58,3 +162,27 @@ When you run the app, it inserts a few product documents into the
 
 If you encounter an error or see no output, verify that you set the
 `MONGODB_URI` environment variable correctly.
+
+After you complete these steps, you have a working application. The
+application uses the driver to connect to your MongoDB deployment,
+insert sample data, query it, and print the result.
+
+## Next Steps
+
+Congratulations on completing the tutorial!
+
+In this tutorial, you created a Kotlin application that connects
+to a MongoDB deployment hosted on MongoDB Atlas. The application inserts
+sample data, retrieves a document that matches a query, and prints the
+result.
+
+Learn more about the Kotlin driver from the following resources:
+
+- Learn how to perform read operations in the
+  [Find Documents](https://www.mongodb.com/docs/drivers/kotlin/coroutine/current/crud/read-operations/retrieve/) section.
+- Learn how to perform write operations in the
+  [Insert Documents](https://www.mongodb.com/docs/drivers/kotlin/coroutine/current/crud/insert/) section.
+
+For more help, see the full
+[Get Started with the Kotlin Coroutine Driver](https://www.mongodb.com/docs/drivers/kotlin/coroutine/current/getting-started/)
+tutorial in the MongoDB documentation.

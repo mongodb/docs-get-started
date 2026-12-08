@@ -1,161 +1,353 @@
 # Get Started with the MongoDB PHP Library
 
-This sample application connects to a MongoDB deployment, seeds a small
-set of sample product documents, and retrieves one of them. Because the
-app inserts its own data, you don't need to load an external dataset.
+This guide shows you how to create an application that uses the
+MongoDB PHP Library to connect to a MongoDB cluster hosted on MongoDB
+Atlas.
 
-## Prerequisites
+Follow the steps in this guide to connect a sample PHP
+application to a MongoDB Atlas cluster or local MongoDB Server
+deployment.
 
-Before you begin, complete the [Atlas Get Started guide](https://www.mongodb.com/docs/get-started/)
-to create a free Atlas deployment and save your database user
-credentials.
+If you don't already have a running deployment, follow the
+[Atlas Get Started](https://www.mongodb.com/docs/get-started/)
+guide to create a free deployment.
 
-You also need the following components installed in your development environment:
+## Download and Install
 
-- PHP version 8.2 or later
-- Composer version 2.0 or later
-- PIE version 1.4 or later
+### macOS and Linux
 
-The commands in this guide assume a Bash compatible shell.
+1. **Set your connection string.**
 
-## Installation
+   This application connects to the MongoDB deployment specified in the
+   `MONGODB_URI` environment variable.
 
-Clone this repository:
+   Choose your deployment type, then run the commands to retrieve your
+   connection string, set it as an environment variable, and verify it.
 
-```bash
-git clone https://github.com/mongodb/docs-get-started
-```
+   For a local deployment:
 
-### Install the MongoDB PHP Extension
+   ```bash
+   export MONGODB_URI=$(atlas local connect \
+     <deploymentName> --connectWith connectionString)
+   echo $MONGODB_URI
+   ```
 
-The `mongodb` extension is a native PHP extension, so Composer can't
-install it for you. Install it with PIE:
+   For a cloud deployment:
 
-```bash
-pie install mongodb/mongodb-extension:2.5.5
-```
+   ```bash
+   export MONGODB_URI=$(atlas clusters connect \
+     <deploymentName> --connectWith connectionString)
+   echo $MONGODB_URI
+   ```
 
-On Windows, PIE is distributed as a PHAR rather than an executable, so
-run it through `php` from the directory containing `pie.phar`:
+   If you completed the
+   [Atlas Get Started](https://www.mongodb.com/docs/get-started/) guide,
+   your deployment is named `myDeployment`. Replace `<deploymentName>`
+   with `myDeployment`.
 
-```bash
-php pie.phar install mongodb/mongodb-extension:2.5.5
-```
+2. **Install prerequisites.**
 
-PIE requires elevated privileges to write the extension into your PHP
-installation, so it might prompt you for your password.
+   Ensure that you have the following dependencies installed in your
+   development environment:
 
-On success, PIE prints a line confirming the extension is loaded,
-followed by the path to your PHP binary:
+   - [PHP](https://www.php.net/manual/en/install.php) version 8.1 or later
+   - [Composer](https://getcomposer.org/download/) version 2.11 or later
+   - [PIE](https://github.com/php/pie) version 1.4 or later
 
-```
-✅ Extension is enabled and loaded in <path to your PHP binary>
-```
+   This app was tested using PHP 8.2.
 
-Verify that the extension is enabled:
+3. **Install the PHP extension.**
 
-```bash
-php -m | grep mongodb
-```
+   The `mongodb` extension is a native PHP extension, so Composer can't
+   install it for you. Run the following command to install the
+   extension by using PIE:
 
-For more details, see the
-[PHP library installation guide](https://www.mongodb.com/docs/php-library/current/get-started/).
+   ```bash
+   pie install mongodb/mongodb-extension:2.5.10
+   ```
 
-### Install the Project Dependencies
+4. **Clone the sample application.**
 
-Navigate into the `php/hello-world` project directory and install the
-MongoDB PHP library with Composer:
+   You can download the sample application from the
+   [docs-get-started](https://github.com/mongodb/docs-get-started)
+   repository. Run the following command to clone this repo:
 
-```bash
-cd docs-get-started/php/hello-world
-composer install
-```
+   ```bash
+   git clone https://github.com/mongodb/docs-get-started
+   ```
+
+5. **Install dependencies.**
+
+   Navigate into the project directory and install dependencies:
+
+   ```bash
+   cd docs-get-started/php/hello-world
+   composer install
+   ```
+
+### Windows
+
+1. **Set your connection string.**
+
+   This application connects to the MongoDB deployment specified in the
+   `MONGODB_URI` environment variable.
+
+   Choose your deployment type, then run the commands to retrieve your
+   connection string, set it as an environment variable, and verify it.
+
+   For a local deployment:
+
+   ```powershell
+   $env:MONGODB_URI = atlas local connect `
+     <deploymentName> --connectWith connectionString
+   echo $env:MONGODB_URI
+   ```
+
+   For a cloud deployment:
+
+   ```powershell
+   $env:MONGODB_URI = atlas clusters connect `
+     <deploymentName> --connectWith connectionString
+   echo $env:MONGODB_URI
+   ```
+
+   If you completed the
+   [Atlas Get Started](https://www.mongodb.com/docs/get-started/) guide,
+   your deployment is named `myDeployment`. Replace `<deploymentName>`
+   with `myDeployment`.
+
+2. **Install prerequisites.**
+
+   Ensure that you have the following dependencies installed in your
+   development environment:
+
+   - [PHP](https://www.php.net/manual/en/install.php) version 8.1 or later
+   - [Composer](https://getcomposer.org/download/) version 2.11 or later
+   - [PIE](https://github.com/php/pie) version 1.4 or later
+
+   This app was tested using PHP 8.2.
+
+3. **Install the PHP extension.**
+
+   The `mongodb` extension is a native PHP extension, so Composer can't
+   install it for you. On Windows, PIE is distributed as a PHAR rather
+   than an executable. From the directory that contains `pie.phar`, run
+   the following command to install the extension:
+
+   ```powershell
+   php pie.phar install mongodb/mongodb-extension:2.5.10
+   ```
+
+4. **Clone the sample application.**
+
+   You can download the sample application from the
+   [docs-get-started](https://github.com/mongodb/docs-get-started)
+   repository. Run the following command to clone this repo:
+
+   ```powershell
+   git clone https://github.com/mongodb/docs-get-started
+   ```
+
+5. **Install dependencies.**
+
+   Navigate into the project directory and install dependencies:
+
+   ```powershell
+   cd docs-get-started/php/hello-world
+   composer install
+   ```
+
+After you complete these steps, you have your connection string set in
+the `MONGODB_URI` environment variable and a cloned project directory
+with the library dependencies installed.
 
 ## Connect to MongoDB
 
-Set your connection string as an environment variable, replacing
-`<connection string uri>` with your connection string:
+From the `hello-world` directory, run the following command to start
+the application:
 
-```bash
-export MONGODB_URI="<connection string uri>"
 ```
-
-## Run the Application
-
-```bash
 php src/HelloWorld.php
 ```
 
-When you run the app, it inserts a few product documents into the
-`get_started.products` collection, then queries and prints one of them:
+When you run the application, it inserts a few sample product
+documents into the `get_started.products` collection, and then
+queries the collection and prints one matching document:
 
 ```
 {"_id":{"$oid":"..."},"name":"Wireless Mouse","category":"Electronics","price":{"$numberDecimal":"24.99"},"tags":["wireless","usb","ergonomic"]}
 ```
 
-If you encounter an error or see no output, verify that you set the
-`MONGODB_URI` environment variable correctly.
+If you encounter an error or see no output, verify that you set
+the `MONGODB_URI` environment variable correctly.
+
+After you complete these steps, you have a working application.
+The application uses the library to connect to your MongoDB
+deployment, insert sample data, query it, and print the result.
+
+## Next Steps
+
+Congratulations on completing the tutorial!
+
+In this tutorial, you created a PHP application that
+connects to a MongoDB deployment hosted on MongoDB Atlas.
+The application inserts sample data, retrieves a document that
+matches a query, and prints the result.
+
+Learn more about the MongoDB PHP Library from the following resources:
+
+- Learn how to configure your MongoDB connection in the
+  [Connect to MongoDB](https://www.mongodb.com/docs/php-library/current/connect/)
+  section.
+- Learn how to perform read and write operations in the
+  [CRUD Operations](https://www.mongodb.com/docs/php-library/current/crud/insert/)
+  section.
 
 ## Troubleshooting
 
-### PIE fails to download the extension
+This section addresses issues that you might encounter when installing the
+MongoDB PHP Library and its dependencies.
 
-PIE downloads the extension over HTTPS, which requires the `openssl`
-extension. If `pie install` fails with a download or TLS error, confirm
-that `openssl` is enabled:
+### PIE Fails to Download the Extension
+
+PIE downloads the extension over HTTPS, which requires the
+`openssl` extension. If `pie install` fails with a download
+or TLS error, run the following command to confirm that
+`openssl` is enabled:
 
 ```bash
-php -m
+php --ri openssl
 ```
 
-If openssl is not enabled, find your configuration file:
+If the output says `Extension 'openssl' not present.`, find your
+configuration file:
 
 ```bash
 php --ini
 ```
 
-Open the file listed as `Loaded Configuration File` in a text editor. On
-Windows, you can use Notepad. Find the following line:
-
-```ini
-;extension=openssl
-```
-
-Remove the leading semicolon so that it reads:
+Open the file listed as `Loaded Configuration File` in a text
+editor, and then remove the leading semicolon from the
+following line:
 
 ```ini
 extension=openssl
 ```
 
-Save the file, then run the install command again.
+Save the file, and then run the install command again.
 
-### Connection fails with "SSL not enabled in this build"
+### Connection Fails with "SSL not enabled in this build"
 
-Atlas requires TLS. If connecting fails with
-`Can't create SSL client, SSL not enabled in this build`, the extension
-was built without TLS support. This can happen on Linux when the OpenSSL
-development headers are missing at build time: the extension still
-compiles, installs, and loads, so `php -m` lists it, but it cannot
-connect.
+MongoDB Atlas requires TLS. If connecting fails with `Can't
+create SSL client, SSL not enabled in this build`, the
+extension lacks TLS support. This can happen on Linux when
+the OpenSSL development headers are missing at build time.
+The extension still compiles, installs, and loads, so
+`php --ri mongodb` reports it, but it cannot connect.
 
-Check how the extension was built:
+Run the following command to verify the extension's SSL
+configuration:
 
 ```bash
 php --ri mongodb | grep SSL
 ```
 
-If it reports `libmongoc SSL => disabled`, install the OpenSSL
-development headers:
+If the output shows `libmongoc SSL => disabled`, install the
+OpenSSL development headers, and then rebuild the extension:
 
 ```bash
 sudo apt-get install libssl-dev
-```
-
-Then rebuild the extension:
-
-```bash
-pie install --force mongodb/mongodb-extension:2.5.5
+pie install --force mongodb/mongodb-extension:2.5.10
 ```
 
 `php --ri mongodb | grep SSL` should now report
 `libmongoc SSL => enabled`.
+
+### PHP Headers Not Found
+
+You might see a header file error that resembles the following output
+when you install the extension:
+
+```
+/private/tmp/pear/install/mongodb/php_phongo.c:24:10: fatal error: 'php.h' file not found
+
+#include <php.h>
+         ^~~~~~~
+```
+
+This error indicates that PHP's build system cannot find the necessary
+headers. All PHP extensions require headers to compile, and those
+headers must correspond to the PHP runtime for which you use the
+extension. The `phpize` command, which PIE invokes, usually ensures that
+the extension builds with the correct headers.
+
+If you install a PHP runtime, the corresponding headers are not always
+automatically available. On many Linux distributions, headers are
+published under a separate `php-dev` or `php-devel` package. On macOS,
+the default PHP runtime does not include headers. Install PHP and its
+headers by using [Homebrew](https://brew.sh/).
+
+### Multiple PHP Runtimes Installed
+
+If your system has multiple versions of PHP installed, each version has
+its own `pie` and `phpize` commands. Each PHP runtime might also have a
+separate `php.ini` file for each server application programming interface
+(SAPI), such as FPM and CLI. If you installed the extension but it is not
+available at runtime, ensure that you use the correct `pie` command and
+modify the appropriate `php.ini` file.
+
+To see which `php.ini` file a PHP runtime uses, view the output of
+[phpinfo()](https://www.php.net/manual/en/function.phpinfo.php) for that
+SAPI. You can also use
+[php_ini_loaded_file()](https://www.php.net/manual/en/function.php-ini-loaded-file.php)
+and
+[php_ini_scanned_files()](https://www.php.net/manual/en/function.php-ini-scanned-files.php)
+to determine which INI files PHP has loaded.
+
+To debug issues when the extension is not loaded, you can use the
+`detect-extension` script in the library's `tools` directory. The script
+finds potential issues and provides installation instructions for your
+system. After you install the project dependencies with Composer, run the
+script from the project directory:
+
+```bash
+php vendor/mongodb/mongodb/tools/detect-extension.php
+```
+
+To check the configuration for a web server SAPI, include the file in a
+script that the web server can access, and then open it in your browser.
+Wrap the script in `<pre>` tags to format its output:
+
+```php
+<pre><?php require(...); ?></pre>
+```
+
+### Loading an Incompatible DLL on Windows
+
+Windows binaries are available for several combinations of PHP version,
+thread safety setting (TS or NTS), and architecture (x86 or x64). If the
+extension DLL does not match your PHP runtime, PHP fails to load the
+extension and displays a warning that resembles the following output:
+
+```
+PHP Warning:  PHP Startup: Unable to load dynamic library 'mongodb'
+```
+
+PIE normally downloads the DLL that matches your PHP runtime. If you see
+this warning, confirm that the installed DLL corresponds to the following
+PHP runtime properties:
+
+- PHP version (`PHP_VERSION`)
+- Thread safety (`PHP_ZTS`)
+- Architecture (`PHP_INT_SIZE`)
+
+You can also infer these properties from
+[phpinfo()](https://www.php.net/manual/en/function.phpinfo.php). If your
+system has multiple PHP runtimes installed, view the `phpinfo()` output
+for the correct environment. You can also use the `detect-extension`
+script described in the previous section to determine the correct DLL for
+your PHP environment.
+
+For more help, see the full
+[Get Started with the MongoDB PHP Library](https://www.mongodb.com/docs/php-library/current/get-started/)
+tutorial in the MongoDB documentation.

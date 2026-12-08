@@ -1,57 +1,197 @@
 # Get Started with the MongoDB .NET/C# Driver
 
-This sample application connects to a MongoDB deployment, seeds a small
-set of sample product documents, and retrieves one of them. Because the
-app inserts its own data, you don't need to load an external dataset.
+This guide shows you how to create an application that uses the
+MongoDB .NET/C# Driver to connect to a MongoDB cluster hosted on MongoDB
+Atlas. The .NET/C# Driver is a NuGet package that you can use to
+connect to and communicate with MongoDB.
 
-## Prerequisites
+Follow the steps in this guide to connect a sample C#
+application to a MongoDB Atlas cluster or local MongoDB Server
+deployment.
 
-Before you begin, complete the [Atlas Get Started guide](https://www.mongodb.com/docs/get-started/)
-to create a free Atlas deployment and save your database user
-credentials.
+If you don't already have a running deployment, follow the
+[Atlas Get Started](https://www.mongodb.com/docs/get-started/)
+guide to create a free deployment.
 
-You also need the .NET SDK 10.0 or later installed in your development
-environment.
+## Download and Install
 
-The commands in this guide assume a Bash compatible shell.
+### macOS and Linux
 
-## Installation
+1. **Set your connection string.**
 
-Clone this repository:
+   This application connects to the MongoDB deployment specified in the
+   `MONGODB_URI` environment variable.
 
-```bash
-git clone https://github.com/mongodb/docs-get-started
-```
+   Choose your deployment type, then run the commands to retrieve your
+   connection string, set it as an environment variable, and verify it.
 
-Navigate into the `dotnet/hello-world` project directory and restore
-dependencies:
+   For a local deployment:
 
-```bash
-cd docs-get-started/dotnet/hello-world
-dotnet restore
-```
+   ```bash
+   export MONGODB_URI=$(atlas local connect \
+     <deploymentName> --connectWith connectionString)
+   echo $MONGODB_URI
+   ```
+
+   For a cloud deployment:
+
+   ```bash
+   export MONGODB_URI=$(atlas clusters connect \
+     <deploymentName> --connectWith connectionString)
+   echo $MONGODB_URI
+   ```
+
+   If you completed the
+   [Atlas Get Started](https://www.mongodb.com/docs/get-started/) guide,
+   your deployment is named `myDeployment`. Replace `<deploymentName>`
+   with `myDeployment`.
+
+2. **Install prerequisites.**
+
+   Ensure that you have .NET 6.0 or later installed in your development
+   environment.
+
+   This app was compiled using .NET 10.0. To build this app, you need the
+   .NET 10.0 SDK.
+
+   To learn how to install the .NET SDK, see
+   [Download .NET](https://dotnet.microsoft.com/download) in the
+   Microsoft documentation.
+
+3. **Clone the sample application.**
+
+   You can download the sample application from the
+   [docs-get-started](https://github.com/mongodb/docs-get-started)
+   repository. Run the following command to clone this repo:
+
+   ```bash
+   git clone https://github.com/mongodb/docs-get-started
+   ```
+
+4. **Install dependencies.**
+
+   Navigate into the project directory and install dependencies:
+
+   ```bash
+   cd docs-get-started/dotnet/hello-world && dotnet restore
+   ```
+
+### Windows
+
+1. **Set your connection string.**
+
+   This application connects to the MongoDB deployment specified in the
+   `MONGODB_URI` environment variable.
+
+   Choose your deployment type, then run the commands to retrieve your
+   connection string, set it as an environment variable, and verify it.
+
+   For a local deployment:
+
+   ```powershell
+   $env:MONGODB_URI = atlas local connect `
+     <deploymentName> --connectWith connectionString
+   echo $env:MONGODB_URI
+   ```
+
+   For a cloud deployment:
+
+   ```powershell
+   $env:MONGODB_URI = atlas clusters connect `
+     <deploymentName> --connectWith connectionString
+   echo $env:MONGODB_URI
+   ```
+
+   If you completed the
+   [Atlas Get Started](https://www.mongodb.com/docs/get-started/) guide,
+   your deployment is named `myDeployment`. Replace `<deploymentName>`
+   with `myDeployment`.
+
+2. **Install prerequisites.**
+
+   Ensure that you have .NET 6.0 or later installed in your development
+   environment.
+
+   This app was compiled using .NET 10.0. To build this app, you need the
+   .NET 10.0 SDK.
+
+   To learn how to install the .NET SDK, see
+   [Download .NET](https://dotnet.microsoft.com/download) in the
+   Microsoft documentation.
+
+3. **Clone the sample application.**
+
+   You can download the sample application from the
+   [docs-get-started](https://github.com/mongodb/docs-get-started)
+   repository. Run the following command to clone this repo:
+
+   ```powershell
+   git clone https://github.com/mongodb/docs-get-started
+   ```
+
+4. **Install dependencies.**
+
+   Navigate into the project directory and install dependencies:
+
+   ```powershell
+   cd docs-get-started/dotnet/hello-world
+   dotnet restore
+   ```
+
+After you complete these steps, you have your connection string set in
+the `MONGODB_URI` environment variable and a cloned project directory
+with the driver dependencies installed.
 
 ## Connect to MongoDB
 
-Set your connection string as an environment variable, replacing
-`<connection string uri>` with your connection string:
+From the `hello-world` directory, run the following command to start
+the application:
 
-```bash
-export MONGODB_URI="<connection string uri>"
 ```
-
-## Run the Application
-
-```bash
 dotnet run
 ```
 
-When you run the app, it inserts a few product documents into the
-`get_started.products` collection, then queries and prints one of them:
+When you run the application, it inserts a few sample product
+documents into the `get_started.products` collection, and then queries
+the collection and prints one matching document:
 
 ```
 { "_id" : { "$oid" : "..." }, "name" : "Wireless Mouse", "category" : "Electronics", "price" : { "$numberDecimal" : "24.99" }, "tags" : ["wireless", "usb", "ergonomic"] }
 ```
 
-If you encounter an error or see no output, verify that you set the
-`MONGODB_URI` environment variable correctly.
+If you encounter an error or see no output, verify that you set
+the `MONGODB_URI` environment variable correctly.
+
+After you complete these steps, you have a working application.
+The application uses the driver to connect to your MongoDB
+deployment, insert sample data, query it, and print the result.
+
+## Next Steps
+
+Congratulations on completing the tutorial!
+
+In this tutorial, you created a C# application that
+connects to a MongoDB deployment hosted on MongoDB Atlas.
+The application inserts sample data, retrieves a document that
+matches a query, and prints the result.
+
+Learn more about the MongoDB .NET/C# Driver from the following resources:
+
+- Learn how to insert documents in the
+  [Insert Documents](https://www.mongodb.com/docs/drivers/csharp/current/crud/insert/)
+  section.
+- Learn how to find documents in the
+  [Create a Query Filter](https://www.mongodb.com/docs/drivers/csharp/current/crud/query/query-filter/)
+  section.
+- Learn how to update documents in the
+  [Update One](https://www.mongodb.com/docs/drivers/csharp/current/crud/update-one/)
+  and
+  [Update Many](https://www.mongodb.com/docs/drivers/csharp/current/crud/update-many/)
+  sections.
+- Learn how to delete documents in the
+  [Delete Documents](https://www.mongodb.com/docs/drivers/csharp/current/crud/delete/)
+  section.
+
+For more help, see the full
+[Get Started with the MongoDB .NET/C# Driver](https://www.mongodb.com/docs/drivers/csharp/current/get-started/)
+tutorial in the MongoDB documentation.
