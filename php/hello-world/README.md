@@ -304,24 +304,6 @@ and
 [php_ini_scanned_files()](https://www.php.net/manual/en/function.php-ini-scanned-files.php)
 to determine which INI files PHP has loaded.
 
-To debug issues when the extension is not loaded, you can use the
-`detect-extension` script in the library's `tools` directory. The script
-finds potential issues and provides installation instructions for your
-system. After you install the project dependencies with Composer, run the
-script from the project directory:
-
-```bash
-php vendor/mongodb/mongodb/tools/detect-extension.php
-```
-
-To check the configuration for a web server SAPI, include the file in a
-script that the web server can access, and then open it in your browser.
-Wrap the script in `<pre>` tags to format its output:
-
-```php
-<pre><?php require(...); ?></pre>
-```
-
 ### Loading an Incompatible DLL on Windows
 
 Windows binaries are available for several combinations of PHP version,
@@ -344,9 +326,7 @@ PHP runtime properties:
 You can also infer these properties from
 [phpinfo()](https://www.php.net/manual/en/function.phpinfo.php). If your
 system has multiple PHP runtimes installed, view the `phpinfo()` output
-for the correct environment. You can also use the `detect-extension`
-script described in the previous section to determine the correct DLL for
-your PHP environment.
+for the correct environment.
 
 For more help, see the full
 [Get Started with the MongoDB PHP Library](https://www.mongodb.com/docs/php-library/current/get-started/)
