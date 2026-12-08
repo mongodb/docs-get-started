@@ -93,7 +93,7 @@ jobs:
           apt-get install -y --no-install-recommends git unzip autoconf automake libtool m4 make gcc libssl-dev pkg-config
           curl -fsSL -o /usr/local/bin/pie https://github.com/php/pie/releases/download/1.5.5/pie.phar
           chmod +x /usr/local/bin/pie
-          pie install mongodb/mongodb-extension:2.5.5
+          pie install mongodb/mongodb-extension:2.5.10
           curl -fsSL -o /usr/local/bin/composer https://github.com/composer/composer/releases/download/2.11.1/composer.phar
           chmod +x /usr/local/bin/composer
 
@@ -105,7 +105,7 @@ jobs:
         run: |
           apt-get install -y --no-install-recommends ca-certificates build-essential cmake git curl zip unzip tar pkg-config ninja-build
           git clone https://github.com/microsoft/vcpkg "$RUNNER_TEMP/vcpkg"
-          git -C "$RUNNER_TEMP/vcpkg" checkout 2231e28f2aa5d0e2236cfd18fbfe7913fdef14ed
+          git -C "$RUNNER_TEMP/vcpkg" checkout 5cad5d02c2d9e42995c440b56e9a99a9e164fe05
           "$RUNNER_TEMP/vcpkg/bootstrap-vcpkg.sh" -disableMetrics
           echo "VCPKG_ROOT=$RUNNER_TEMP/vcpkg" >> "$GITHUB_ENV"
 
