@@ -170,10 +170,9 @@ You might see a header file error that resembles the following output
 when you install the extension:
 
 ```
-/private/tmp/pear/install/mongodb/php_phongo.c:24:10: fatal error: 'php.h' file not found
-
-#include <php.h>
-         ^~~~~~~
+/Users/<username>/.pie/php8.5_<hash>/vendor/mongodb/mongodb-extension/mongodb-2.5.10/phongo.c:24:10: fatal error: 'php.h' file not found
+   24 | #include <php.h>
+      |          ^~~~~~~
 ```
 
 This error indicates that PHP's build system cannot find the necessary
