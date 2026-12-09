@@ -31,6 +31,12 @@ git clone https://github.com/mongodb/docs-get-started
 This project requires MongoDB C++ driver (mongocxx) 4.4 or later. Install
 it with Homebrew on macOS, or vcpkg on Linux and Windows.
 
+> [!NOTE]
+> MongoDB doesn't maintain the Homebrew and vcpkg packages, so they
+> might not include the latest release. To build the latest version of the C++
+> driver from source, see
+> [Advanced Configuration and Installation Options](https://www.mongodb.com/docs/languages/cpp/cpp-driver/current/connect/advanced-installation/).
+
 <details open>
 <summary><strong>macOS / Linux </strong></summary>
 
