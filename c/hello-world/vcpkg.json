@@ -1,9 +1,14 @@
 {
   "name": "hello-world",
   "version-string": "1.0.0",
-  "builtin-baseline": "5cad5d02c2d9e42995c440b56e9a99a9e164fe05",
-  "dependencies": ["mongo-c-driver"],
+  "builtin-baseline": "9eec002df1cd109f8f104cd966a763daf9751489",
+  "dependencies": [
+    "mongo-c-driver"
+  ],
   "overrides": [
-    { "name": "mongo-c-driver", "version": "2.6.0" }
+    {
+      "name": "mongo-c-driver",
+      "version": "2.6.0"
+    }
   ]
 }
