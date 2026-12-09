@@ -158,7 +158,7 @@ sudo apt-get install libssl-dev
 Then rebuild the extension:
 
 ```bash
-pie install --force mongodb/mongodb-extension:2.5.10
+pie install --force mongodb/mongodb-extension:^2.5
 ```
 
 `php --ri mongodb | grep SSL` should now report
