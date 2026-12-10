@@ -1,70 +1,198 @@
 # Get Started with the MongoDB Go Driver
 
-This sample application connects to a MongoDB deployment, seeds a small
-set of sample product documents, and retrieves one of them. Because the
-app inserts its own data, you don't need to load an external dataset.
+This guide shows you how to create an application that uses the
+MongoDB Go Driver to connect to a MongoDB cluster hosted on MongoDB
+Atlas. The Go driver is a library of functions that you can use
+to connect to and communicate with MongoDB.
 
-## Prerequisites
+Follow the steps in this guide to connect a sample Go application to a
+MongoDB Atlas cluster or local MongoDB Server deployment.
 
-Before you begin, complete the [Atlas Get Started guide](https://www.mongodb.com/docs/get-started/)
-to create a free Atlas deployment and save your database user
-credentials.
+If you don't already have a running deployment, follow the
+[Atlas Get Started](https://www.mongodb.com/docs/get-started/)
+guide to create a free deployment.
 
-You also need Go 1.25.1 or later installed in your development environment.
+## Download and Install
 
-The commands in this guide assume a Bash compatible shell.
+### macOS and Linux
 
-## Installation
+1. **Install prerequisites.**
 
-Clone this repository:
+   Ensure that you have the following components installed in your
+   development environment:
 
-```bash
-git clone https://github.com/mongodb/docs-get-started
-```
+   - [Go 1.25.1 or later](https://go.dev/doc/install)
+   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
 
-Navigate into the `go/hello-world` project directory:
+   This app was compiled using Go 1.25.1. To build this app, you need Go
+   1.25.1 or later.
 
-```bash
-cd docs-get-started/go/hello-world
-```
+2. **Set your connection string.**
 
-If you are creating this sample project from scratch, initialize the Go
-module and add the MongoDB Go Driver. These commands create `go.mod` and
-`go.sum`:
+   This application connects to the MongoDB deployment specified in the
+   `MONGODB_URI` environment variable.
 
-```bash
-go mod init github.com/mongodb/docs-get-started/go/hello-world
-go get go.mongodb.org/mongo-driver/v2/mongo
-go mod tidy
-```
+   Choose your deployment type, then run the commands to retrieve your
+   connection string, set it as an environment variable, and verify it.
 
-Download the module dependencies:
+   For a local deployment:
 
-```bash
-go mod download
-```
+   ```bash
+   export MONGODB_URI=$(atlas local connect \
+     <deploymentName> --connectWith connectionString)
+   echo $MONGODB_URI
+   ```
+
+   For a cloud deployment:
+
+   ```bash
+   export MONGODB_URI=$(atlas clusters connect \
+     <deploymentName> --connectWith connectionString)
+   echo $MONGODB_URI
+   ```
+
+   The connection string that this command returns doesn't include
+   database user credentials. Before you run the application, add your
+   username and password to the `MONGODB_URI` value in the format
+   `mongodb+srv://<username>:<password>@<cluster-address>`. Use the
+   database user that you created in the Atlas Get Started guide.
+
+   If you completed the
+   [Atlas Get Started](https://www.mongodb.com/docs/get-started/) guide,
+   your deployment is named `myDeployment`. Replace `<deploymentName>`
+   with `myDeployment`.
+
+3. **Clone the sample application.**
+
+   You can download the sample application from the
+   [docs-get-started](https://github.com/mongodb/docs-get-started)
+   repository. Run the following command to clone this repo:
+
+   ```bash
+   git clone https://github.com/mongodb/docs-get-started
+   ```
+
+4. **Install dependencies.**
+
+   Navigate into the project directory and download dependencies:
+
+   ```bash
+   cd docs-get-started/go/hello-world && go mod download
+   ```
+
+### Windows
+
+1. **Install prerequisites.**
+
+   Ensure that you have the following components installed in your
+   development environment:
+
+   - [Go 1.25.1 or later](https://go.dev/doc/install)
+   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
+
+   This app was compiled using Go 1.25.1. To build this app, you need Go
+   1.25.1 or later.
+
+2. **Set your connection string.**
+
+   This application connects to the MongoDB deployment specified in the
+   `MONGODB_URI` environment variable.
+
+   Choose your deployment type, then run the commands to retrieve your
+   connection string, set it as an environment variable, and verify it.
+
+   For a local deployment:
+
+   ```powershell
+   $env:MONGODB_URI = atlas local connect `
+     <deploymentName> --connectWith connectionString
+   echo $env:MONGODB_URI
+   ```
+
+   For a cloud deployment:
+
+   ```powershell
+   $env:MONGODB_URI = atlas clusters connect `
+     <deploymentName> --connectWith connectionString
+   echo $env:MONGODB_URI
+   ```
+
+   The connection string that this command returns doesn't include
+   database user credentials. Before you run the application, add your
+   username and password to the `MONGODB_URI` value in the format
+   `mongodb+srv://<username>:<password>@<cluster-address>`. Use the
+   database user that you created in the Atlas Get Started guide.
+
+   If you completed the
+   [Atlas Get Started](https://www.mongodb.com/docs/get-started/) guide,
+   your deployment is named `myDeployment`. Replace `<deploymentName>`
+   with `myDeployment`.
+
+3. **Clone the sample application.**
+
+   You can download the sample application from the
+   [docs-get-started](https://github.com/mongodb/docs-get-started)
+   repository. Run the following command to clone this repo:
+
+   ```powershell
+   git clone https://github.com/mongodb/docs-get-started
+   ```
+
+4. **Install dependencies.**
+
+   Navigate into the project directory and download dependencies:
+
+   ```powershell
+   cd docs-get-started/go/hello-world
+   go mod download
+   ```
+
+After you complete these steps, you have your connection string set in
+the `MONGODB_URI` environment variable and a cloned project directory
+with the driver dependencies installed.
 
 ## Connect to MongoDB
 
-Set your connection string as an environment variable, replacing
-`<connection string uri>` with your connection string:
+From the `hello-world` directory, run the following command to start
+the application:
 
-```bash
-export MONGODB_URI="<connection string uri>"
 ```
-
-## Run the Application
-
-```bash
 go run .
 ```
 
-When you run the app, it inserts a few product documents into the
-`get_started.products` collection, then queries and prints one of them:
+When you run the application, it inserts a few sample product
+documents into the `get_started.products` collection, and then queries
+the collection and prints one matching document:
 
 ```
 {"_id":{"$oid":"..."},"name":"Wireless Mouse","category":"Electronics","price":{"$numberDecimal":"24.99"},"tags":["wireless","usb","ergonomic"]}
 ```
 
-If you encounter an error or see no output, verify that you set the
-`MONGODB_URI` environment variable correctly.
+If you encounter an error or see no output, verify that you set
+the `MONGODB_URI` environment variable correctly.
+
+After you complete these steps, you have a working application.
+The application uses the driver to connect to your MongoDB
+deployment, insert sample data, query it, and print the result.
+
+## Next Steps
+
+Congratulations on completing the tutorial!
+
+In this tutorial, you created a Go application that connects to a
+MongoDB deployment hosted on MongoDB Atlas. The application inserts
+sample data, retrieves a document that matches a query, and prints the
+result.
+
+Learn more about the Go driver from the following resources:
+
+- Discover how to perform read operations in the
+  [Specify a Query](https://www.mongodb.com/docs/drivers/go/current/crud/query/query-document/)
+  section.
+- Discover how to perform write operations in the
+  [Insert Documents](https://www.mongodb.com/docs/drivers/go/current/crud/insert/)
+  section.
+
+For more help, see the full
+[Get Started with the Go Driver](https://www.mongodb.com/docs/drivers/go/current/get-started/)
+tutorial in the MongoDB documentation.

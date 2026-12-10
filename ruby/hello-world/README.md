@@ -1,67 +1,144 @@
 # Get Started with the Ruby Driver
 
-This sample application connects to a MongoDB deployment, seeds a small
-set of sample product documents, and retrieves one of them. Because the
-app inserts its own data, you don't need to load an external dataset.
+This guide shows you how to create an application that uses the
+Ruby driver to connect to a MongoDB cluster hosted on MongoDB
+Atlas. The Ruby driver is a gem that you can use to connect to
+and communicate with MongoDB.
 
-## Prerequisites
+Follow the steps in this guide to connect a sample Ruby
+application to a MongoDB Atlas cluster or local MongoDB Server
+deployment.
 
-Before you begin, complete the [Atlas Get Started guide](https://www.mongodb.com/docs/get-started/)
-to create a free Atlas deployment and save your database user
-credentials.
+If you don't already have a running deployment, follow the
+[Atlas Get Started](https://www.mongodb.com/docs/get-started/)
+guide to create a free deployment.
 
-You also need the following components installed in your development environment:
+## Download and Install
 
-- Ruby version 3.3 or later
-- Bundler
+> **Important:** The Ruby driver is not officially supported on Windows.
 
-Install Bundler with the following command:
+1. **Install prerequisites.**
 
-```bash
-gem install bundler
-```
+   Ensure that you have the following components installed in your
+   development environment:
 
-> **Note:** The Ruby driver is not officially supported on Windows.
+   - [Ruby 3.3 or later](https://www.ruby-lang.org/en/downloads/)
+   - [Bundler](https://bundler.io/)
+   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
 
-The commands in this guide assume a Bash compatible shell.
+   To install Bundler, run the following command:
 
-## Installation
+   ```bash
+   gem install bundler
+   ```
 
-Clone this repository:
+   This app was tested using Ruby 3.3.
 
-```bash
-git clone https://github.com/mongodb/docs-get-started
-```
+2. **Set your connection string.**
 
-Navigate into the `ruby/hello-world` project directory, then install
-dependencies:
+   This application connects to the MongoDB deployment specified in the
+   `MONGODB_URI` environment variable.
 
-```bash
-cd docs-get-started/ruby/hello-world
-bundle install
-```
+   Choose your deployment type, then run the commands to retrieve your
+   connection string, set it as an environment variable, and verify it.
+
+   For a local deployment:
+
+   ```bash
+   export MONGODB_URI=$(atlas local connect \
+     <deploymentName> --connectWith connectionString)
+   echo $MONGODB_URI
+   ```
+
+   For a cloud deployment:
+
+   ```bash
+   export MONGODB_URI=$(atlas clusters connect \
+     <deploymentName> --connectWith connectionString)
+   echo $MONGODB_URI
+   ```
+
+   The connection string that this command returns doesn't include
+   database user credentials. Before you run the application, add your
+   username and password to the `MONGODB_URI` value in the format
+   `mongodb+srv://<username>:<password>@<cluster-address>`. Use the
+   database user that you created in the Atlas Get Started guide.
+
+   If you completed the
+   [Atlas Get Started](https://www.mongodb.com/docs/get-started/) guide,
+   your deployment is named `myDeployment`. Replace `<deploymentName>`
+   with `myDeployment`.
+
+3. **Clone the sample application.**
+
+   You can download the sample application from the
+   [docs-get-started](https://github.com/mongodb/docs-get-started)
+   repository. Run the following command to clone this repo:
+
+   ```bash
+   git clone https://github.com/mongodb/docs-get-started
+   ```
+
+4. **Install dependencies.**
+
+   Navigate into the project directory and install dependencies:
+
+   ```bash
+   cd docs-get-started/ruby/hello-world && bundle install
+   ```
+
+After you complete these steps, you have your connection string set in
+the `MONGODB_URI` environment variable and a cloned project directory
+with the driver dependencies installed.
 
 ## Connect to MongoDB
 
-Set your connection string as an environment variable, replacing
-`<connection string uri>` with your connection string:
+From the `hello-world` directory, run the following command to start
+the application:
 
-```bash
-export MONGODB_URI="<connection string uri>"
 ```
-
-## Run the Application
-
-```bash
 bundle exec ruby hello_world.rb
 ```
 
-When you run the app, it inserts a few product documents into the
-`get_started.products` collection, then queries and prints one of them:
+When you run the application, it inserts a few sample product
+documents into the `get_started.products` collection, and then
+queries the collection and prints one matching document:
 
 ```
 {"_id":{"$oid":"..."},"name":"Wireless Mouse","category":"Electronics","price":{"$numberDecimal":"24.99"},"tags":["wireless","usb","ergonomic"]}
 ```
 
-If you encounter an error or see no output, verify that you set the
-`MONGODB_URI` environment variable correctly.
+If you encounter an error or see no output, verify that you set
+the `MONGODB_URI` environment variable correctly.
+
+After you complete these steps, you have a working application.
+The application uses the driver to connect to your MongoDB
+deployment, insert sample data, query it, and print the result.
+
+## Next Steps
+
+Congratulations on completing the tutorial!
+
+In this tutorial, you created a Ruby application that
+connects to a MongoDB deployment hosted on MongoDB Atlas.
+The application inserts sample data, retrieves a document that
+matches a query, and prints the result.
+
+Learn more about the Ruby driver from the following resources:
+
+- Learn how to insert documents in the
+  [Insert Documents](https://www.mongodb.com/docs/ruby-driver/current/crud/insert/)
+  section.
+- Learn how to find documents in the
+  [Specify a Query](https://www.mongodb.com/docs/ruby-driver/current/crud/query/specify-a-query/)
+  section.
+- Learn how to update documents in the
+  [Update Documents](https://www.mongodb.com/docs/ruby-driver/current/crud/update/)
+  section.
+- Learn how to delete documents in the
+  [Delete Documents](https://www.mongodb.com/docs/ruby-driver/current/crud/delete/)
+  section.
+
+For more help, see the full
+[Get Started with the Ruby Driver](https://www.mongodb.com/docs/ruby-driver/current/get-started/)
+tutorial in the MongoDB documentation.
