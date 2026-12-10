@@ -19,7 +19,7 @@ guide to create a free deployment.
 
 1. **Install prerequisites.**
 
-   Ensure that you have the following dependencies installed in your
+   Ensure that you have the following components installed in your
    development environment:
 
    - [Python 3.11 or later](https://www.python.org/downloads/)
@@ -87,7 +87,7 @@ guide to create a free deployment.
 
 1. **Install prerequisites.**
 
-   Ensure that you have the following dependencies installed in your
+   Ensure that you have the following components installed in your
    development environment:
 
    - [Python 3.11 or later](https://www.python.org/downloads/)

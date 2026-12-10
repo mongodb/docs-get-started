@@ -18,18 +18,14 @@ guide to create a free deployment.
 
 1. **Install prerequisites.**
 
-   Ensure that you have Go 1.25.1 or later installed in your development
-   environment.
+   Ensure that you have the following components installed in your
+   development environment:
 
-   This app was compiled using Go 1.25.1. To build this app, you need Go 1.25.1
-   or later.
+   - [Go 1.25.1 or later](https://go.dev/doc/install)
+   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
 
-   To learn how to install Go, see
-   [Download and install](https://go.dev/doc/install) in the Go
-   documentation.
-
-   Also ensure that you have the [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0
-   or later installed.
+   This app was compiled using Go 1.25.1. To build this app, you need Go
+   1.25.1 or later.
 
 2. **Set your connection string.**
 
@@ -88,18 +84,14 @@ guide to create a free deployment.
 
 1. **Install prerequisites.**
 
-   Ensure that you have Go 1.25.1 or later installed in your development
-   environment.
+   Ensure that you have the following components installed in your
+   development environment:
 
-   This app was compiled using Go 1.25.1. To build this app, you need Go 1.25.1
-   or later.
+   - [Go 1.25.1 or later](https://go.dev/doc/install)
+   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
 
-   To learn how to install Go, see
-   [Download and install](https://go.dev/doc/install) in the Go
-   documentation.
-
-   Also ensure that you have the [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0
-   or later installed.
+   This app was compiled using Go 1.25.1. To build this app, you need Go
+   1.25.1 or later.
 
 2. **Set your connection string.**
 

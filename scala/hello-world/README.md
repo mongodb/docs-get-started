@@ -19,16 +19,15 @@ guide to create a free deployment.
 
 1. **Install prerequisites.**
 
-   Ensure that you have the following dependencies installed in your
+   Ensure that you have the following components installed in your
    development environment:
 
-   - [JDK](https://www.oracle.com/java/technologies/downloads/)
-     17 or later
+   - [JDK 17 or later](https://www.oracle.com/java/technologies/downloads/)
    - [sbt](https://www.scala-sbt.org/1.x/docs/Setup.html)
    - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
 
-   This app was compiled using Scala 3.3.5 and sbt 2.0.8. To build this app, you
-   need JDK 17 or later.
+   This app was compiled using Scala 3.3.5 and sbt 2.0.8. To build this
+   app, you need JDK 17 or later.
 
 2. **Set your connection string.**
 
@@ -85,16 +84,15 @@ guide to create a free deployment.
 
 1. **Install prerequisites.**
 
-   Ensure that you have the following dependencies installed in your
+   Ensure that you have the following components installed in your
    development environment:
 
-   - [JDK](https://www.oracle.com/java/technologies/downloads/)
-     17 or later
+   - [JDK 17 or later](https://www.oracle.com/java/technologies/downloads/)
    - [sbt](https://www.scala-sbt.org/1.x/docs/Setup.html)
    - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
 
-   This app was compiled using Scala 3.3.5 and sbt 2.0.8. To build this app, you
-   need JDK 17 or later.
+   This app was compiled using Scala 3.3.5 and sbt 2.0.8. To build this
+   app, you need JDK 17 or later.
 
 2. **Set your connection string.**
 

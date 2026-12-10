@@ -19,18 +19,14 @@ guide to create a free deployment.
 
 1. **Install prerequisites.**
 
-   Ensure that you have the .NET SDK 10.0 or later installed in your development
-   environment.
+   Ensure that you have the following components installed in your
+   development environment:
 
-   This app was compiled using .NET 10.0. To build this app, you need the
-   .NET 10.0 SDK.
+   - [.NET SDK 10.0 or later](https://dotnet.microsoft.com/download)
+   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
 
-   To learn how to install the .NET SDK, see
-   [Download .NET](https://dotnet.microsoft.com/download) in the
-   Microsoft documentation.
-
-   Also ensure that you have the [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0
-   or later installed.
+   This app was compiled using .NET 10.0. To build this app, you need
+   the .NET 10.0 SDK.
 
 2. **Set your connection string.**
 
@@ -89,18 +85,14 @@ guide to create a free deployment.
 
 1. **Install prerequisites.**
 
-   Ensure that you have the .NET SDK 10.0 or later installed in your development
-   environment.
+   Ensure that you have the following components installed in your
+   development environment:
 
-   This app was compiled using .NET 10.0. To build this app, you need the
-   .NET 10.0 SDK.
+   - [.NET SDK 10.0 or later](https://dotnet.microsoft.com/download)
+   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
 
-   To learn how to install the .NET SDK, see
-   [Download .NET](https://dotnet.microsoft.com/download) in the
-   Microsoft documentation.
-
-   Also ensure that you have the [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0
-   or later installed.
+   This app was compiled using .NET 10.0. To build this app, you need
+   the .NET 10.0 SDK.
 
 2. **Set your connection string.**
 

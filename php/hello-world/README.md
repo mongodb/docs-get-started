@@ -18,12 +18,12 @@ guide to create a free deployment.
 
 1. **Install prerequisites.**
 
-   Ensure that you have the following dependencies installed in your
+   Ensure that you have the following components installed in your
    development environment:
 
-   - [PHP](https://www.php.net/manual/en/install.php) 8.2 or later
-   - [Composer](https://getcomposer.org/download/) 2.11 or later
-   - [PIE](https://github.com/php/pie) 1.4 or later
+   - [PHP 8.2 or later](https://www.php.net/manual/en/install.php)
+   - [Composer 2.11 or later](https://getcomposer.org/download/)
+   - [PIE 1.4 or later](https://github.com/php/pie)
    - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
 
    This app was tested using PHP 8.2.
@@ -96,12 +96,12 @@ guide to create a free deployment.
 
 1. **Install prerequisites.**
 
-   Ensure that you have the following dependencies installed in your
+   Ensure that you have the following components installed in your
    development environment:
 
-   - [PHP](https://www.php.net/manual/en/install.php) 8.2 or later
-   - [Composer](https://getcomposer.org/download/) 2.11 or later
-   - [PIE](https://github.com/php/pie) 1.4 or later
+   - [PHP 8.2 or later](https://www.php.net/manual/en/install.php)
+   - [Composer 2.11 or later](https://getcomposer.org/download/)
+   - [PIE 1.4 or later](https://github.com/php/pie)
    - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
 
    This app was tested using PHP 8.2.

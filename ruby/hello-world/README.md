@@ -19,21 +19,20 @@ guide to create a free deployment.
 
 1. **Install prerequisites.**
 
-   Ensure that you have [Ruby](https://www.ruby-lang.org/en/downloads/)
-   3.3 or later installed in your development environment.
+   Ensure that you have the following components installed in your
+   development environment:
 
-   This app was tested using Ruby 3.3.
+   - [Ruby 3.3 or later](https://www.ruby-lang.org/en/downloads/)
+   - [Bundler](https://bundler.io/)
+   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
 
-   This application manages its dependencies by using the
-   [Bundler](https://bundler.io/) dependency management tool. Run the
-   following command to install Bundler:
+   To install Bundler, run the following command:
 
    ```bash
    gem install bundler
    ```
 
-   Also ensure that you have the [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0
-   or later installed.
+   This app was tested using Ruby 3.3.
 
 2. **Set your connection string.**
 

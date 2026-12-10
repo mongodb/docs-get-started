@@ -18,16 +18,12 @@ guide to create a free deployment.
 
 1. **Install prerequisites.**
 
-   Ensure that you have the following dependencies installed in your
+   Ensure that you have the following components installed in your
    development environment:
 
-   - Node.js 20.19.0 or later
-   - npm (Node Package Manager)
+   - [Node.js v20.19.0 or later](https://nodejs.org/en/download)
+   - [npm (Node Package Manager)](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
    - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
-
-   To learn how to install Node.js and npm, see
-   [Downloading and installing Node.js and npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
-   in the npm documentation.
 
 2. **Set your connection string.**
 
@@ -86,16 +82,12 @@ guide to create a free deployment.
 
 1. **Install prerequisites.**
 
-   Ensure that you have the following dependencies installed in your
+   Ensure that you have the following components installed in your
    development environment:
 
-   - Node.js 20.19.0 or later
-   - npm (Node Package Manager)
+   - [Node.js v20.19.0 or later](https://nodejs.org/en/download)
+   - [npm (Node Package Manager)](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
    - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
-
-   To learn how to install Node.js and npm, see
-   [Downloading and installing Node.js and npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
-   in the npm documentation.
 
 2. **Set your connection string.**
 

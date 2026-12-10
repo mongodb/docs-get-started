@@ -19,15 +19,11 @@ guide to create a free deployment.
 
 1. **Install prerequisites.**
 
-   Ensure that you have Rust 1.88 or later, and Cargo, the Rust package
-   manager, installed in your development environment.
+   Ensure that you have the following components installed in your
+   development environment:
 
-   For information about how to install Rust and Cargo, see the official
-   Rust guide on
-   [downloading and installing Rust](https://www.rust-lang.org/tools/install).
-
-   Also ensure that you have the [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0
-   or later installed.
+   - [Rust 1.88 or later and Cargo](https://www.rust-lang.org/tools/install)
+   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
 
 2. **Set your connection string.**
 
@@ -86,15 +82,11 @@ guide to create a free deployment.
 
 1. **Install prerequisites.**
 
-   Ensure that you have Rust 1.88 or later, and Cargo, the Rust package
-   manager, installed in your development environment.
+   Ensure that you have the following components installed in your
+   development environment:
 
-   For information about how to install Rust and Cargo, see the official
-   Rust guide on
-   [downloading and installing Rust](https://www.rust-lang.org/tools/install).
-
-   Also ensure that you have the [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0
-   or later installed.
+   - [Rust 1.88 or later and Cargo](https://www.rust-lang.org/tools/install)
+   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
 
 2. **Set your connection string.**
 
