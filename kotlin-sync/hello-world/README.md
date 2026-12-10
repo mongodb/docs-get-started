@@ -18,7 +18,19 @@ guide to create a free deployment.
 
 ### macOS and Linux
 
-1. **Set your connection string.**
+1. **Install prerequisites.**
+
+   Ensure that you have the following components installed in your
+   development environment:
+
+   - [JDK 17 or later](https://www.oracle.com/java/technologies/downloads/)
+   - [Apache Maven](https://maven.apache.org/download.cgi)
+   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
+
+   This app was compiled using JDK 17 and Kotlin 2.1.0. To build this app, you
+   need JDK 17 or later.
+
+2. **Set your connection string.**
 
    This application connects to the MongoDB deployment specified in the
    `MONGODB_URI` environment variable.
@@ -42,21 +54,16 @@ guide to create a free deployment.
    echo $MONGODB_URI
    ```
 
+   The connection string that this command returns doesn't include
+   database user credentials. Before you run the application, add your
+   username and password to the `MONGODB_URI` value in the format
+   `mongodb+srv://<username>:<password>@<cluster-address>`. Use the
+   database user that you created in the Atlas Get Started guide.
+
    If you completed the
    [Atlas Get Started](https://www.mongodb.com/docs/get-started/) guide,
    your deployment is named `myDeployment`. Replace `<deploymentName>`
    with `myDeployment`.
-
-2. **Install prerequisites.**
-
-   Ensure that you have the following components installed in your
-   development environment:
-
-   - [JDK version 17 or later](https://www.oracle.com/java/technologies/downloads/)
-   - [Apache Maven](https://maven.apache.org/download.cgi)
-
-   This app was compiled using JDK 17 and Kotlin 2.1.0. To build this app, you
-   need JDK 17 or later.
 
 3. **Clone the sample application.**
 
@@ -79,7 +86,19 @@ guide to create a free deployment.
 
 ### Windows
 
-1. **Set your connection string.**
+1. **Install prerequisites.**
+
+   Ensure that you have the following components installed in your
+   development environment:
+
+   - [JDK 17 or later](https://www.oracle.com/java/technologies/downloads/)
+   - [Apache Maven](https://maven.apache.org/download.cgi)
+   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
+
+   This app was compiled using JDK 17 and Kotlin 2.1.0. To build this app, you
+   need JDK 17 or later.
+
+2. **Set your connection string.**
 
    This application connects to the MongoDB deployment specified in the
    `MONGODB_URI` environment variable.
@@ -103,21 +122,16 @@ guide to create a free deployment.
    echo $env:MONGODB_URI
    ```
 
+   The connection string that this command returns doesn't include
+   database user credentials. Before you run the application, add your
+   username and password to the `MONGODB_URI` value in the format
+   `mongodb+srv://<username>:<password>@<cluster-address>`. Use the
+   database user that you created in the Atlas Get Started guide.
+
    If you completed the
    [Atlas Get Started](https://www.mongodb.com/docs/get-started/) guide,
    your deployment is named `myDeployment`. Replace `<deploymentName>`
    with `myDeployment`.
-
-2. **Install prerequisites.**
-
-   Ensure that you have the following components installed in your
-   development environment:
-
-   - [JDK version 17 or later](https://www.oracle.com/java/technologies/downloads/)
-   - [Apache Maven](https://maven.apache.org/download.cgi)
-
-   This app was compiled using JDK 17 and Kotlin 2.1.0. To build this app, you
-   need JDK 17 or later.
 
 3. **Clone the sample application.**
 

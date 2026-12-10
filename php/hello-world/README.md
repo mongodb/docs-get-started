@@ -16,7 +16,19 @@ guide to create a free deployment.
 
 ### macOS and Linux
 
-1. **Set your connection string.**
+1. **Install prerequisites.**
+
+   Ensure that you have the following dependencies installed in your
+   development environment:
+
+   - [PHP](https://www.php.net/manual/en/install.php) 8.2 or later
+   - [Composer](https://getcomposer.org/download/) 2.11 or later
+   - [PIE](https://github.com/php/pie) 1.4 or later
+   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
+
+   This app was tested using PHP 8.2.
+
+2. **Set your connection string.**
 
    This application connects to the MongoDB deployment specified in the
    `MONGODB_URI` environment variable.
@@ -40,21 +52,16 @@ guide to create a free deployment.
    echo $MONGODB_URI
    ```
 
+   The connection string that this command returns doesn't include
+   database user credentials. Before you run the application, add your
+   username and password to the `MONGODB_URI` value in the format
+   `mongodb+srv://<username>:<password>@<cluster-address>`. Use the
+   database user that you created in the Atlas Get Started guide.
+
    If you completed the
    [Atlas Get Started](https://www.mongodb.com/docs/get-started/) guide,
    your deployment is named `myDeployment`. Replace `<deploymentName>`
    with `myDeployment`.
-
-2. **Install prerequisites.**
-
-   Ensure that you have the following dependencies installed in your
-   development environment:
-
-   - [PHP](https://www.php.net/manual/en/install.php) version 8.1 or later
-   - [Composer](https://getcomposer.org/download/) version 2.11 or later
-   - [PIE](https://github.com/php/pie) version 1.4 or later
-
-   This app was tested using PHP 8.2.
 
 3. **Install the PHP extension.**
 
@@ -63,7 +70,7 @@ guide to create a free deployment.
    extension by using PIE:
 
    ```bash
-   pie install mongodb/mongodb-extension:2.5.10
+   pie install mongodb/mongodb-extension:^2.5
    ```
 
 4. **Clone the sample application.**
@@ -87,7 +94,19 @@ guide to create a free deployment.
 
 ### Windows
 
-1. **Set your connection string.**
+1. **Install prerequisites.**
+
+   Ensure that you have the following dependencies installed in your
+   development environment:
+
+   - [PHP](https://www.php.net/manual/en/install.php) 8.2 or later
+   - [Composer](https://getcomposer.org/download/) 2.11 or later
+   - [PIE](https://github.com/php/pie) 1.4 or later
+   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
+
+   This app was tested using PHP 8.2.
+
+2. **Set your connection string.**
 
    This application connects to the MongoDB deployment specified in the
    `MONGODB_URI` environment variable.
@@ -111,21 +130,16 @@ guide to create a free deployment.
    echo $env:MONGODB_URI
    ```
 
+   The connection string that this command returns doesn't include
+   database user credentials. Before you run the application, add your
+   username and password to the `MONGODB_URI` value in the format
+   `mongodb+srv://<username>:<password>@<cluster-address>`. Use the
+   database user that you created in the Atlas Get Started guide.
+
    If you completed the
    [Atlas Get Started](https://www.mongodb.com/docs/get-started/) guide,
    your deployment is named `myDeployment`. Replace `<deploymentName>`
    with `myDeployment`.
-
-2. **Install prerequisites.**
-
-   Ensure that you have the following dependencies installed in your
-   development environment:
-
-   - [PHP](https://www.php.net/manual/en/install.php) version 8.1 or later
-   - [Composer](https://getcomposer.org/download/) version 2.11 or later
-   - [PIE](https://github.com/php/pie) version 1.4 or later
-
-   This app was tested using PHP 8.2.
 
 3. **Install the PHP extension.**
 
@@ -135,7 +149,7 @@ guide to create a free deployment.
    the following command to install the extension:
 
    ```powershell
-   php pie.phar install mongodb/mongodb-extension:2.5.10
+   php pie.phar install mongodb/mongodb-extension:^2.5
    ```
 
 4. **Clone the sample application.**
@@ -257,7 +271,7 @@ OpenSSL development headers, and then rebuild the extension:
 
 ```bash
 sudo apt-get install libssl-dev
-pie install --force mongodb/mongodb-extension:2.5.10
+pie install --force mongodb/mongodb-extension:^2.5
 ```
 
 `php --ri mongodb | grep SSL` should now report
@@ -269,10 +283,9 @@ You might see a header file error that resembles the following output
 when you install the extension:
 
 ```
-/private/tmp/pear/install/mongodb/php_phongo.c:24:10: fatal error: 'php.h' file not found
-
-#include <php.h>
-         ^~~~~~~
+/Users/<username>/.pie/php8.5_<hash>/vendor/mongodb/mongodb-extension/mongodb-2.5.10/phongo.c:24:10: fatal error: 'php.h' file not found
+   24 | #include <php.h>
+      |          ^~~~~~~
 ```
 
 This error indicates that PHP's build system cannot find the necessary
