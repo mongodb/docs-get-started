@@ -7,7 +7,13 @@ connect to and communicate with MongoDB.
 
 Follow the steps in this guide to connect a sample C#
 application to a MongoDB Atlas cluster or local MongoDB Server
-deployment.
+deployment. If you prefer to use a different driver or programming
+language to connect to MongoDB, see the
+[list of official drivers](https://www.mongodb.com/docs/drivers/).
+
+This app requires .NET SDK 10.0 or later. To see all the .NET versions
+that the .NET/C# Driver supports, see the
+[compatibility table](https://www.mongodb.com/docs/drivers/compatibility/?driver-language=csharp&csharp-driver-framework=csharp-driver).
 
 If you don't already have a running deployment, follow the
 [Atlas Get Started](https://www.mongodb.com/docs/get-started/)
@@ -23,10 +29,7 @@ guide to create a free deployment.
    development environment:
 
    - [.NET SDK 10.0 or later](https://dotnet.microsoft.com/download)
-   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
-
-   This app was compiled using .NET 10.0. To build this app, you need
-   the .NET 10.0 SDK.
+   - [Atlas CLI 1.52.0 or later](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/)
 
 2. **Set your connection string.**
 
@@ -34,7 +37,7 @@ guide to create a free deployment.
    `MONGODB_URI` environment variable.
 
    Choose your deployment type, then run the commands to retrieve your
-   connection string, set it as an environment variable, and verify it.
+   connection string, set it as an environment variable, and verify it:
 
    For a local deployment:
 
@@ -89,10 +92,7 @@ guide to create a free deployment.
    development environment:
 
    - [.NET SDK 10.0 or later](https://dotnet.microsoft.com/download)
-   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
-
-   This app was compiled using .NET 10.0. To build this app, you need
-   the .NET 10.0 SDK.
+   - [Atlas CLI 1.52.0 or later](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/)
 
 2. **Set your connection string.**
 
@@ -100,7 +100,7 @@ guide to create a free deployment.
    `MONGODB_URI` environment variable.
 
    Choose your deployment type, then run the commands to retrieve your
-   connection string, set it as an environment variable, and verify it.
+   connection string, set it as an environment variable, and verify it:
 
    For a local deployment:
 

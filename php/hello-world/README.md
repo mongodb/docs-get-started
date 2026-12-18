@@ -6,7 +6,13 @@ Atlas.
 
 Follow the steps in this guide to connect a sample PHP
 application to a MongoDB Atlas cluster or local MongoDB Server
-deployment.
+deployment. If you prefer to use a different driver or programming
+language to connect to MongoDB, see the
+[list of official drivers](https://www.mongodb.com/docs/drivers/).
+
+This app requires PHP 8.2 or later. To see all the PHP versions that
+the PHP library supports, see the
+[compatibility table](https://www.mongodb.com/docs/drivers/compatibility/?driver-language=php).
 
 If you don't already have a running deployment, follow the
 [Atlas Get Started](https://www.mongodb.com/docs/get-started/)
@@ -26,15 +32,14 @@ guide to create a free deployment.
    - [PIE 1.4 or later](https://github.com/php/pie)
    - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
 
-   This app was tested using PHP 8.2.
-
 2. **Set your connection string.**
 
    This application connects to the MongoDB deployment specified in the
    `MONGODB_URI` environment variable.
 
-   Choose your deployment type, then run the commands to retrieve your
-   connection string, set it as an environment variable, and verify it.
+   Choose your deployment type, and then run the commands to retrieve
+   your connection string, set it as an environment variable, and verify
+   it:
 
    For a local deployment:
 
@@ -104,15 +109,14 @@ guide to create a free deployment.
    - [PIE 1.4 or later](https://github.com/php/pie)
    - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
 
-   This app was tested using PHP 8.2.
-
 2. **Set your connection string.**
 
    This application connects to the MongoDB deployment specified in the
    `MONGODB_URI` environment variable.
 
-   Choose your deployment type, then run the commands to retrieve your
-   connection string, set it as an environment variable, and verify it.
+   Choose your deployment type, and then run the commands to retrieve
+   your connection string, set it as an environment variable, and verify
+   it:
 
    For a local deployment:
 
@@ -233,7 +237,7 @@ or TLS error, run the following command to confirm that
 php --ri openssl
 ```
 
-If the output says `Extension 'openssl' not present.`, find your
+If the output shows `Extension 'openssl' not present.`, find your
 configuration file:
 
 ```bash
@@ -288,26 +292,37 @@ when you install the extension:
       |          ^~~~~~~
 ```
 
-This error indicates that PHP's build system cannot find the necessary
+This error indicates that the PHP build system cannot find the necessary
 headers. All PHP extensions require headers to compile, and those
 headers must correspond to the PHP runtime for which you use the
 extension. The `phpize` command, which PIE invokes, usually ensures that
 the extension builds with the correct headers.
 
 If you install a PHP runtime, the corresponding headers are not always
-automatically available. On many Linux distributions, headers are
-published under a separate `php-dev` or `php-devel` package. On macOS,
-the default PHP runtime does not include headers. Install PHP and its
+available automatically. On many Linux distributions, headers are
+published in a separate `php-dev` or `php-devel` package. On macOS, the
+default PHP runtime does not include headers. Install PHP and its
 headers by using [Homebrew](https://brew.sh/).
 
 ### Multiple PHP Runtimes Installed
 
-If your system has multiple versions of PHP installed, each version has
-its own `pie` and `phpize` commands. Each PHP runtime might also have a
-separate `php.ini` file for each server application programming interface
-(SAPI), such as FPM and CLI. If you installed the extension but it is not
-available at runtime, ensure that you use the correct `pie` command and
-modify the appropriate `php.ini` file.
+If your system has multiple versions of PHP installed, PIE installs the
+extension into the PHP runtime that you use to run PIE. Each PHP
+runtime can also have a separate `php.ini` file for each server
+application programming interface (SAPI), such as FPM and CLI. If you
+installed the extension but it is not available at runtime, confirm
+that you ran PIE with the correct PHP runtime and that you modified the
+correct `php.ini` file.
+
+To install the extension for a different PHP runtime on Linux or macOS,
+run PIE with the `--with-php-config` option and the path to the
+`php-config` command for that runtime:
+
+```bash
+pie install \
+  --with-php-config=<path to php-config> \
+  mongodb/mongodb-extension:^2.5
+```
 
 To see which `php.ini` file a PHP runtime uses, view the output of
 [phpinfo()](https://www.php.net/manual/en/function.phpinfo.php) for that
@@ -319,18 +334,19 @@ to determine which INI files PHP has loaded.
 
 ### Loading an Incompatible DLL on Windows
 
-Windows binaries are available for several combinations of PHP version,
-thread safety setting (TS or NTS), and architecture (x86 or x64). If the
-extension DLL does not match your PHP runtime, PHP fails to load the
-extension and displays a warning that resembles the following output:
+On Windows, PIE downloads a precompiled DLL and places it in the
+extensions directory of the PHP runtime that you use to run PIE. Windows
+binaries are available for several combinations of PHP version, thread
+safety setting (TS or NTS), and architecture (x86 or x64). If the DLL
+does not match your PHP runtime, PHP fails to load the extension and
+displays a warning that resembles the following output:
 
 ```
 PHP Warning:  PHP Startup: Unable to load dynamic library 'mongodb'
 ```
 
-PIE normally downloads the DLL that matches your PHP runtime. If you see
-this warning, confirm that the installed DLL corresponds to the following
-PHP runtime properties:
+Confirm that the DLL corresponds to the following PHP runtime
+properties:
 
 - PHP version (`PHP_VERSION`)
 - Thread safety (`PHP_ZTS`)
@@ -340,6 +356,16 @@ You can also infer these properties from
 [phpinfo()](https://www.php.net/manual/en/function.phpinfo.php). If your
 system has multiple PHP runtimes installed, view the `phpinfo()` output
 for the correct environment.
+
+To install the extension for a different PHP runtime, run PIE with the
+`--with-php-path` option and the path to the `php.exe` file for that
+runtime:
+
+```powershell
+php pie.phar install `
+  --with-php-path=<path to php.exe> `
+  mongodb/mongodb-extension:^2.5
+```
 
 For more help, see the full
 [Get Started with the MongoDB PHP Library](https://www.mongodb.com/docs/php-library/current/get-started/)

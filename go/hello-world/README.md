@@ -6,7 +6,13 @@ Atlas. The Go driver is a library of functions that you can use
 to connect to and communicate with MongoDB.
 
 Follow the steps in this guide to connect a sample Go application to a
-MongoDB Atlas cluster or local MongoDB Server deployment.
+MongoDB Atlas cluster or local MongoDB Server deployment. If you prefer
+to use a different driver or programming language to connect to MongoDB,
+see the [list of official drivers](https://www.mongodb.com/docs/drivers/).
+
+This app requires Go 1.25.1 or later. To see all the Go versions that
+the Go driver supports, see the
+[compatibility table](https://www.mongodb.com/docs/drivers/compatibility/?driver-language=go).
 
 If you don't already have a running deployment, follow the
 [Atlas Get Started](https://www.mongodb.com/docs/get-started/)
@@ -22,10 +28,7 @@ guide to create a free deployment.
    development environment:
 
    - [Go 1.25.1 or later](https://go.dev/doc/install)
-   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
-
-   This app was compiled using Go 1.25.1. To build this app, you need Go
-   1.25.1 or later.
+   - [Atlas CLI 1.52.0 or later](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/)
 
 2. **Set your connection string.**
 
@@ -33,7 +36,7 @@ guide to create a free deployment.
    `MONGODB_URI` environment variable.
 
    Choose your deployment type, then run the commands to retrieve your
-   connection string, set it as an environment variable, and verify it.
+   connection string, set it as an environment variable, and verify it:
 
    For a local deployment:
 
@@ -88,10 +91,7 @@ guide to create a free deployment.
    development environment:
 
    - [Go 1.25.1 or later](https://go.dev/doc/install)
-   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
-
-   This app was compiled using Go 1.25.1. To build this app, you need Go
-   1.25.1 or later.
+   - [Atlas CLI 1.52.0 or later](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/)
 
 2. **Set your connection string.**
 
@@ -99,7 +99,7 @@ guide to create a free deployment.
    `MONGODB_URI` environment variable.
 
    Choose your deployment type, then run the commands to retrieve your
-   connection string, set it as an environment variable, and verify it.
+   connection string, set it as an environment variable, and verify it:
 
    For a local deployment:
 

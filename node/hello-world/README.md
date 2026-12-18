@@ -6,7 +6,13 @@ The Node.js driver is a library of functions that you can use to connect
 to and communicate with MongoDB.
 
 Follow the steps in this guide to connect a sample Node.js application to
-a MongoDB Atlas cluster or local MongoDB Server deployment.
+a MongoDB Atlas cluster or local MongoDB Server deployment. If you prefer
+to use a different driver or programming language to connect to MongoDB,
+see the [list of official drivers](https://www.mongodb.com/docs/drivers/).
+
+This app requires Node.js v20.19.0 or later. To see all the Node.js
+versions that the Node.js driver supports, see the
+[compatibility table](https://www.mongodb.com/docs/drivers/compatibility/?driver-language=javascript&javascript-driver-framework=nodejs).
 
 If you don't already have a running deployment, follow the
 [Atlas Get Started](https://www.mongodb.com/docs/get-started/)
@@ -31,7 +37,7 @@ guide to create a free deployment.
    `MONGODB_URI` environment variable.
 
    Choose your deployment type, then run the commands to retrieve your
-   connection string, set it as an environment variable, and verify it.
+   connection string, set it as an environment variable, and verify it:
 
    For a local deployment:
 
@@ -95,7 +101,7 @@ guide to create a free deployment.
    `MONGODB_URI` environment variable.
 
    Choose your deployment type, then run the commands to retrieve your
-   connection string, set it as an environment variable, and verify it.
+   connection string, set it as an environment variable, and verify it:
 
    For a local deployment:
 

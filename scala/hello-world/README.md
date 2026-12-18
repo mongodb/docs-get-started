@@ -7,7 +7,13 @@ communicate with MongoDB.
 
 Follow the steps in this guide to connect a sample Scala
 application to a MongoDB Atlas cluster or local MongoDB Server
-deployment.
+deployment. If you prefer to use a different driver or programming
+language to connect to MongoDB, see the
+[list of official drivers](https://www.mongodb.com/docs/drivers/).
+
+This app requires Scala 3.3.5 and sbt 2.0.8 or later. To see all the
+Scala versions that the Scala driver supports, see the
+[compatibility table](https://www.mongodb.com/docs/drivers/compatibility/?driver-language=scala).
 
 If you don't already have a running deployment, follow the
 [Atlas Get Started](https://www.mongodb.com/docs/get-started/)
@@ -23,11 +29,8 @@ guide to create a free deployment.
    development environment:
 
    - [JDK 17 or later](https://www.oracle.com/java/technologies/downloads/)
-   - [sbt](https://www.scala-sbt.org/1.x/docs/Setup.html)
+   - [sbt](https://www.scala-sbt.org/download)
    - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
-
-   This app was compiled using Scala 3.3.5 and sbt 2.0.8. To build this
-   app, you need JDK 17 or later.
 
 2. **Set your connection string.**
 
@@ -35,7 +38,7 @@ guide to create a free deployment.
    `MONGODB_URI` environment variable.
 
    Choose your deployment type, then run the commands to retrieve your
-   connection string, set it as an environment variable, and verify it.
+   connection string, set it as an environment variable, and verify it:
 
    For a local deployment:
 
@@ -88,11 +91,8 @@ guide to create a free deployment.
    development environment:
 
    - [JDK 17 or later](https://www.oracle.com/java/technologies/downloads/)
-   - [sbt](https://www.scala-sbt.org/1.x/docs/Setup.html)
+   - [sbt](https://www.scala-sbt.org/download)
    - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
-
-   This app was compiled using Scala 3.3.5 and sbt 2.0.8. To build this
-   app, you need JDK 17 or later.
 
 2. **Set your connection string.**
 
@@ -100,7 +100,7 @@ guide to create a free deployment.
    `MONGODB_URI` environment variable.
 
    Choose your deployment type, then run the commands to retrieve your
-   connection string, set it as an environment variable, and verify it.
+   connection string, set it as an environment variable, and verify it:
 
    For a local deployment:
 
@@ -183,8 +183,8 @@ result.
 
 Learn more about the Scala driver from the following resources:
 
-- Discover how to configure your MongoDB connection in the
-  [Connect to MongoDB](https://www.mongodb.com/docs/languages/scala/scala-driver/current/connect/mongoclient/) section.
+- To learn how to configure your MongoDB connection, see
+  [Create a MongoClient](https://www.mongodb.com/docs/languages/scala/scala-driver/current/connect/mongoclient/).
 - Discover how to perform read operations in the
   [Query Documents](https://www.mongodb.com/docs/languages/scala/scala-driver/current/crud/query/) section.
 - Discover how to perform write operations in the

@@ -8,7 +8,11 @@ application.
 
 Follow the steps in this guide to connect a sample C
 application to a MongoDB Atlas cluster or local MongoDB Server
-deployment.
+deployment. If you prefer to use a different driver or programming
+language to connect to MongoDB, see the
+[list of official drivers](https://www.mongodb.com/docs/drivers/).
+
+This app requires a C11-compatible compiler.
 
 If you don't already have a running deployment, follow the
 [Atlas Get Started](https://www.mongodb.com/docs/get-started/)
@@ -21,24 +25,21 @@ guide to create a free deployment.
 1. **Install prerequisites.**
 
    Ensure that you have the following components installed in your
-   development environment.
+   development environment:
 
    On macOS:
 
    - [CMake 3.15 or later](https://cmake.org/download/)
    - A C11-compatible compiler
    - [Homebrew](https://brew.sh/)
-   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
+   - [Atlas CLI 1.52.0 or later](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/)
 
    On Linux:
 
    - [CMake 3.15 or later](https://cmake.org/download/)
    - A C11-compatible compiler
    - [vcpkg](https://github.com/microsoft/vcpkg)
-   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
-
-   This app was compiled using the C11 standard. To build this app, you need a
-   C11-compatible compiler.
+   - [Atlas CLI 1.52.0 or later](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/)
 
 2. **Set your connection string.**
 
@@ -47,7 +48,7 @@ guide to create a free deployment.
 
    Choose your deployment type, and then run the commands to retrieve
    your connection string, set it as an environment variable, and verify
-   it.
+   it:
 
    For a local deployment:
 
@@ -137,10 +138,7 @@ guide to create a free deployment.
    - [CMake 3.15 or later](https://cmake.org/download/)
    - A C11-compatible compiler
    - [vcpkg](https://github.com/microsoft/vcpkg)
-   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
-
-   This app was compiled using the C11 standard. To build this app, you need a
-   C11-compatible compiler.
+   - [Atlas CLI 1.52.0 or later](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/)
 
 2. **Set your connection string.**
 
@@ -149,7 +147,7 @@ guide to create a free deployment.
 
    Choose your deployment type, and then run the commands to retrieve
    your connection string, set it as an environment variable, and verify
-   it.
+   it:
 
    For a local deployment:
 
@@ -216,7 +214,7 @@ built.
 ## Connect to MongoDB
 
 From the `hello-world` directory, run the following command to start
-the application.
+the application:
 
 On macOS and Linux:
 

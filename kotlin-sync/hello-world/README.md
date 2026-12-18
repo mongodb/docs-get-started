@@ -8,7 +8,13 @@ application.
 
 Follow the steps in this guide to connect a sample Kotlin
 application to a MongoDB Atlas cluster or local MongoDB Server
-deployment.
+deployment. If you prefer to use a different driver or programming
+language to connect to MongoDB, see the
+[list of official drivers](https://www.mongodb.com/docs/drivers/).
+
+This app requires JDK 17 and Kotlin 2.1.0 or later. To see all the
+Kotlin versions that the Kotlin Sync driver supports, see the
+[compatibility table](https://www.mongodb.com/docs/drivers/compatibility/?driver-language=kotlin&kotlin-driver-framework=kotlin-sync).
 
 If you don't already have a running deployment, follow the
 [Atlas Get Started](https://www.mongodb.com/docs/get-started/)
@@ -25,10 +31,7 @@ guide to create a free deployment.
 
    - [JDK 17 or later](https://www.oracle.com/java/technologies/downloads/)
    - [Apache Maven](https://maven.apache.org/download.cgi)
-   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
-
-   This app was compiled using JDK 17 and Kotlin 2.1.0. To build this app, you
-   need JDK 17 or later.
+   - [Atlas CLI 1.52.0 or later](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/)
 
 2. **Set your connection string.**
 
@@ -36,7 +39,7 @@ guide to create a free deployment.
    `MONGODB_URI` environment variable.
 
    Choose your deployment type, then run the commands to retrieve your
-   connection string, set it as an environment variable, and verify it.
+   connection string, set it as an environment variable, and verify it:
 
    For a local deployment:
 
@@ -93,10 +96,7 @@ guide to create a free deployment.
 
    - [JDK 17 or later](https://www.oracle.com/java/technologies/downloads/)
    - [Apache Maven](https://maven.apache.org/download.cgi)
-   - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
-
-   This app was compiled using JDK 17 and Kotlin 2.1.0. To build this app, you
-   need JDK 17 or later.
+   - [Atlas CLI 1.52.0 or later](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/)
 
 2. **Set your connection string.**
 
@@ -104,7 +104,7 @@ guide to create a free deployment.
    `MONGODB_URI` environment variable.
 
    Choose your deployment type, then run the commands to retrieve your
-   connection string, set it as an environment variable, and verify it.
+   connection string, set it as an environment variable, and verify it:
 
    For a local deployment:
 

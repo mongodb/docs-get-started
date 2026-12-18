@@ -7,7 +7,13 @@ and communicate with MongoDB.
 
 Follow the steps in this guide to connect a sample Ruby
 application to a MongoDB Atlas cluster or local MongoDB Server
-deployment.
+deployment. If you prefer to use a different driver or programming
+language to connect to MongoDB, see the
+[list of official drivers](https://www.mongodb.com/docs/drivers/).
+
+This app requires Ruby 3.3 or later. To see all the Ruby versions that
+the Ruby driver supports, see the
+[compatibility table](https://www.mongodb.com/docs/drivers/compatibility/?driver-language=ruby).
 
 If you don't already have a running deployment, follow the
 [Atlas Get Started](https://www.mongodb.com/docs/get-started/)
@@ -32,15 +38,13 @@ guide to create a free deployment.
    gem install bundler
    ```
 
-   This app was tested using Ruby 3.3.
-
 2. **Set your connection string.**
 
    This application connects to the MongoDB deployment specified in the
    `MONGODB_URI` environment variable.
 
    Choose your deployment type, then run the commands to retrieve your
-   connection string, set it as an environment variable, and verify it.
+   connection string, set it as an environment variable, and verify it:
 
    For a local deployment:
 
