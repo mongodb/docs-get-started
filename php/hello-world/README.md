@@ -31,6 +31,8 @@ guide to create a free deployment.
    - [Composer 2.11 or later](https://getcomposer.org/download/)
    - [PIE 1.4 or later](https://github.com/php/pie)
    - [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/install-atlas-cli/) 1.52.0 or later
+   - The `unzip` utility, or the PHP `zip` extension
+     (`php-zip` on Debian and Ubuntu)
 
 2. **Set your connection string.**
 
