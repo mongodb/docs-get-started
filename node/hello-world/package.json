@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "type": "module",
   "dependencies": {
-    "mongodb": "7.10.1"
+    "mongodb": "8.0.0"
   }
 }
